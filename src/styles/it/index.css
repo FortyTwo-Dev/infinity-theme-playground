@@ -1,0 +1,18 @@
+/*
+ * Local composed components, candidates for @infinitylib/infinity-theme-layout.
+ *
+ * Each component the application builds before the layout package ships it
+ * lives here: `it-*` class names, `--it-*` tokens only, styles split into the
+ * same cascade layers as the theme. Promoting a component upstream means
+ * moving its wrapper, its CSS and its demo, then switching the catalog source.
+ */
+@import './card.css';
+@import './accordion.css';
+@import './dialog.css';
+@import './toast.css';
+@import './navbar.css';
+@import './sidebar.css';
+@import './footer.css';
+@import './copy-field.css';
+@import './error-banner.css';
+@import './layout.css';

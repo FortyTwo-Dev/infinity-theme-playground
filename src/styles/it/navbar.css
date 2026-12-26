@@ -1,0 +1,66 @@
+/* Navbar: header bar with start, navigation and end slots. */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-navbar-height: var(--it-space-8);
+    --it-navbar-bg: var(--it-bg);
+    --it-navbar-border: var(--it-border);
+    --it-navbar-border-width: var(--it-border-width);
+  }
+}
+
+@layer it.base {
+  :where(.it-theme) :where(.it-navbar) {
+    border-block-end: var(--it-navbar-border-width) solid var(--it-navbar-border);
+    background-color: var(--it-navbar-bg);
+    color: var(--it-fg);
+  }
+
+  :where(.it-theme) :where(.it-navbar-inner) {
+    display: flex;
+    align-items: center;
+    gap: var(--it-space-3);
+    inline-size: min(100% - 2 * var(--it-space-4), var(--it-container-lg));
+    min-block-size: var(--it-navbar-height);
+    margin-inline: auto;
+  }
+
+  :where(.it-theme) :where(.it-navbar-start) {
+    display: flex;
+    align-items: center;
+    gap: var(--it-space-2);
+    min-inline-size: 0;
+  }
+
+  :where(.it-theme) :where(.it-navbar-nav) {
+    display: flex;
+    align-items: center;
+    gap: var(--it-space-1);
+  }
+
+  :where(.it-theme) :where(.it-navbar-end) {
+    display: flex;
+    align-items: center;
+    gap: var(--it-space-2);
+    margin-inline-start: auto;
+  }
+
+  :where(.it-theme) :where(.it-navbar-brand) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--it-space-2);
+    margin-inline-end: var(--it-space-3);
+    color: var(--it-fg);
+    font-size: var(--it-font-size-4);
+    font-weight: var(--it-font-weight-semibold);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+}
+
+@layer it.variants {
+  .it-navbar-sticky {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--it-z-header);
+  }
+}

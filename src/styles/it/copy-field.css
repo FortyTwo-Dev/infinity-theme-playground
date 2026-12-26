@@ -1,0 +1,19 @@
+/* Copy field: value with a copy button. */
+@layer it.base {
+  :where(.it-theme) :where(.it-copy-field) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--it-space-2);
+  }
+
+  :where(.it-theme) :where(.it-copy-field-value) {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  :where(.it-theme) :where(.it-copy-field-error) {
+    flex-basis: 100%;
+  }
+}

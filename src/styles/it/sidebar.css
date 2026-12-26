@@ -1,0 +1,159 @@
+/* Sidebar: grouped side navigation without router or store dependencies.
+ * The drawer behaviour is opt-in through the `drawer` prop so the same
+ * component works inline in a documentation page. */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-sidebar-width: 17rem;
+    --it-sidebar-bg: var(--it-surface);
+    --it-sidebar-fg: var(--it-surface-fg);
+    --it-sidebar-border: var(--it-border);
+    --it-sidebar-backdrop: oklch(0% 0 0 / 0.45);
+  }
+}
+
+@layer it.base {
+  :where(.it-theme) :where(.it-sidebar) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--it-space-4);
+    overflow-y: auto;
+    padding: var(--it-space-4) var(--it-space-3);
+    border-inline-end: var(--it-border-width) solid var(--it-sidebar-border);
+    background-color: var(--it-sidebar-bg);
+    color: var(--it-sidebar-fg);
+  }
+
+  :where(.it-theme) :where(.it-sidebar-header) {
+    padding-inline: var(--it-space-2);
+  }
+
+  :where(.it-theme) :where(.it-sidebar-nav) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--it-space-4);
+  }
+
+  :where(.it-theme) :where(.it-sidebar-group) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--it-space-1);
+  }
+
+  :where(.it-theme) :where(.it-sidebar-title) {
+    padding: var(--it-space-2) var(--it-space-3) 0;
+    color: var(--it-muted);
+    font-size: var(--it-font-size-1);
+    font-weight: var(--it-font-weight-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  :where(.it-theme) :where(.it-sidebar-list) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--it-space-1);
+    padding: 0;
+    list-style: none;
+  }
+
+  :where(.it-theme) :where(.it-sidebar-link) {
+    display: flex;
+    align-items: center;
+    gap: var(--it-space-2);
+    inline-size: 100%;
+    block-size: auto;
+    min-block-size: var(--it-control-height-sm);
+    padding: var(--it-space-2) var(--it-space-3);
+    border: 0;
+    border-radius: var(--it-radius);
+    background: transparent;
+    color: var(--it-fg);
+    font: inherit;
+    font-size: var(--it-font-size-2);
+    font-weight: var(--it-font-weight-medium);
+    text-align: start;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--it-duration) var(--it-easing-standard),
+      color var(--it-duration) var(--it-easing-standard);
+  }
+
+  :where(.it-theme) :where(.it-sidebar-link:hover) {
+    background-color: color-mix(in oklab, var(--it-fg) 8%, transparent);
+  }
+
+  :where(.it-theme) :where(.it-sidebar-link:focus-visible) {
+    outline: var(--it-focus-width) solid var(--it-focus-ring);
+    outline-offset: var(--it-focus-offset);
+  }
+
+  :where(.it-theme) :where(.it-sidebar-link[aria-current='page']) {
+    background-color: color-mix(in oklab, var(--it-accent) 14%, transparent);
+    color: color-mix(in oklab, var(--it-accent) 50%, var(--it-fg));
+    font-weight: var(--it-font-weight-semibold);
+  }
+
+  :where(.it-theme) :where(.it-sidebar-label) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :where(.it-theme) :where(.it-sidebar-badge) {
+    margin-inline-start: auto;
+    padding-inline: var(--it-space-1);
+    border: var(--it-border-width) solid var(--it-border);
+    border-radius: var(--it-radius);
+    color: var(--it-muted);
+    font-size: var(--it-font-size-1);
+    line-height: 1.5;
+  }
+
+  /* The theme styles bare buttons as text buttons with a fixed height; the
+   * backdrop has to cover the whole viewport instead. */
+  .it-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: var(--it-sidebar-backdrop);
+    cursor: pointer;
+  }
+}
+
+@layer it.variants {
+  @media (max-width: 63.9375rem) {
+    .it-sidebar[data-drawer='true'] {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      z-index: 40;
+      inline-size: min(var(--it-sidebar-width), 85vw);
+      translate: -100% 0;
+      transition: translate var(--it-duration) var(--it-easing-standard);
+      box-shadow: 0 0 2rem oklch(0% 0 0 / 0.25);
+    }
+
+    .it-sidebar[data-drawer='true'][data-open='true'] {
+      translate: 0 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .it-sidebar-backdrop {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .it-sidebar[data-drawer='true'] {
+      transition: none;
+    }
+  }
+}

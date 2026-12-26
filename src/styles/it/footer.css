@@ -1,0 +1,29 @@
+/* Footer: credit line and navigation links. */
+@layer it.base {
+  :where(.it-theme) :where(.it-footer) {
+    border-block-start: var(--it-border-width) solid var(--it-border);
+  }
+
+  :where(.it-theme) :where(.it-footer-inner) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--it-space-4);
+    row-gap: var(--it-space-1);
+    padding-block: var(--it-space-4);
+  }
+
+  :where(.it-theme) :where(.it-footer-credit) {
+    font-size: var(--it-font-size-2);
+    font-weight: var(--it-font-weight-semibold);
+  }
+
+  :where(.it-theme) :where(.it-footer-nav) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--it-space-3);
+    row-gap: var(--it-space-1);
+  }
+}

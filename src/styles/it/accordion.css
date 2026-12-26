@@ -1,0 +1,44 @@
+/*
+ * Accordion: layout candidate composing ItDisclosure.
+ *
+ * The accordion owns the outer frame and the separators; the disclosures
+ * inside drop their own frame and sit flush.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-accordion-bg: var(--it-surface);
+    --it-accordion-fg: var(--it-surface-fg);
+    --it-accordion-border: var(--it-border);
+    --it-accordion-border-width: var(--it-border-width);
+    --it-accordion-radius: var(--it-radius);
+    --it-accordion-separator: var(--it-border);
+  }
+}
+
+@layer it.base {
+  :where(.it-theme) .it-accordion {
+    overflow: hidden;
+    border: var(--it-accordion-border-width) solid var(--it-accordion-border);
+    border-radius: var(--it-accordion-radius);
+    background-color: var(--it-accordion-bg);
+    color: var(--it-accordion-fg);
+  }
+
+  :where(.it-theme) .it-accordion > .it-disclosure {
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+  }
+
+  :where(.it-theme) .it-accordion > .it-disclosure + .it-disclosure {
+    border-block-start: var(--it-accordion-border-width) solid var(--it-accordion-separator);
+  }
+
+  /* The accordion clips its rounded frame, so keep the summary focus ring
+   * inside the clipped edge. */
+  :where(.it-theme) .it-accordion > .it-disclosure > .it-disclosure-summary {
+    border-radius: 0;
+    outline-offset: calc(-1 * var(--it-disclosure-focus-offset));
+  }
+}

@@ -1,0 +1,13 @@
+/* Error banner: message with a retry action. */
+@layer it.base {
+  :where(.it-theme) :where(.it-error-banner) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--it-space-3);
+    padding: var(--it-space-3) var(--it-space-4);
+    border: var(--it-border-width) solid var(--it-danger);
+    border-radius: var(--it-radius);
+  }
+}
